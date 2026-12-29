@@ -1,0 +1,133 @@
+import type { WeddingData } from "@/types/wedding";
+
+const VENUE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Imagine+Resort,+CP-25,+Basant+Kunj,+IIM+Road,+Opp.+Joggers+Park,+Dubagga,+Lucknow";
+
+export const WEDDING_DATA: WeddingData = {
+  id: "wed-ruchika-gaurav",
+  slug: "ruchika-gaurav",
+  templateId: "template-1",
+
+  groomName: "Ruchika",
+  brideName: "Gaurav",
+  groomParents: "D/o Mrs. Savitri Devi Verma & Mr. B.R. Verma",
+  brideParents: "S/o Mrs. Suneeta Agrawal & Mr. Shrikrishna Agrawal",
+
+  weddingDate: "2027-01-25T00:00:00+05:30",
+  weddingDateDisplay: "Monday, 25th January 2027",
+  weddingDayDisplay: "Monday, 25th January 2027",
+  weddingTimeDisplay: "",
+  ceremonyTitle: "Tilak & Shubh Vivah",
+
+  invocationTitle: "॥ ॐ श्री गणेशाय नमः ॥",
+  invocationShloka:
+    "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः ।\nनिर्विघ्नं कुरुमेदेव सर्व कार्येषु सर्वदा ॥",
+  eventsShlokaTitle: "!! श्री गणेशाय नमः !!",
+  eventsShloka:
+    "सर्व मंगल मांगल्ये, शिवे सर्वार्थ साधिके ।\nशरण्ये त्रयम्बके गौरी, नारायणी नमोऽस्तुते ॥",
+  eventsTitle: "Golden Moments",
+  introEyebrow: "Mrs. Savitri Devi Verma & Mr. B.R. Verma",
+  introMessage:
+    "request the pleasure of your gracious presence on the auspicious occasion of the wedding ceremony of their beloved daughter",
+  familyBlessings: [],
+
+  heroPhotoUrl: "/assets/templates/t1/save-the-date-bg.jpg",
+  venuePhotoUrl: "/assets/templates/t1/venue-lucknow-bg.jpg",
+  showMemories: false,
+  galleryPhotos: [],
+  events: [
+    {
+      id: "ev-haldi",
+      name: "Haldi",
+      dateLabel: "Wednesday, 20th January 2027",
+      timeLabel: "12:00 Noon to 4:00 PM",
+      venue: "",
+      address: "",
+      description: "",
+      mapUrl: VENUE_MAPS_URL,
+      mediaUrl: "/assets/templates/t1/haldi.mp4",
+      mediaType: "video",
+      motif: "haldi",
+    },
+    {
+      id: "ev-mehndi",
+      name: "Mehndi",
+      dateLabel: "Wednesday, 20th January 2027",
+      timeLabel: "6:00 PM to 10:00 PM",
+      venue: "",
+      address: "",
+      description: "",
+      mapUrl: VENUE_MAPS_URL,
+      mediaUrl: "/assets/templates/t1/mehendi.mp4",
+      mediaType: "video",
+      motif: "mehndi",
+    },
+    {
+      id: "ev-tel-poojan",
+      name: "Tel Poojan",
+      dateLabel: "Friday, 22nd January 2027",
+      timeLabel: "",
+      venue: "",
+      address: "",
+      description: "",
+      mapUrl: VENUE_MAPS_URL,
+      mediaUrl: "/assets/templates/t1/event-tel-poojan.jpg",
+      mediaType: "image",
+      motif: "tel",
+    },
+    {
+      id: "ev-matra-poojan",
+      name: "Matra Poojan",
+      dateLabel: "Saturday, 23rd January 2027",
+      timeLabel: "",
+      venue: "",
+      address: "",
+      description: "",
+      mapUrl: VENUE_MAPS_URL,
+      mediaUrl: "/assets/templates/t1/event-matra-poojan.jpg",
+      mediaType: "image",
+      motif: "matra",
+    },
+    {
+      id: "ev-vivah",
+      name: "Tilak & Shubh Vivah",
+      dateLabel: "Monday, 25th January 2027",
+      timeLabel: "",
+      venue: "",
+      address: "",
+      description: "",
+      mapUrl: VENUE_MAPS_URL,
+      mediaUrl: "/assets/templates/t1/wedding.mp4",
+      mediaType: "video",
+      motif: "vivah",
+    },
+    {
+      id: "ev-vidai",
+      name: "Vidai",
+      dateLabel: "Tuesday, 26th January 2027",
+      timeLabel: "",
+      venue: "",
+      address: "",
+      description: "",
+      mapUrl: VENUE_MAPS_URL,
+      mediaUrl: "/assets/templates/t1/event-vidai.jpg",
+      mediaType: "image",
+      motif: "vidai",
+    },
+  ],
+
+  venueName: "Imagine Resort",
+  venueAddress: "CP-25, Basant Kunj, IIM Road, Opp. Joggers Park, Dubagga, Lucknow",
+  venueCity: "Lucknow",
+  venueState: "Uttar Pradesh, India",
+  googleMapsUrl: VENUE_MAPS_URL,
+  venueEmbedQuery: "Imagine Resort, Sector B, Basant Kunj, Dubagga, Lucknow",
+
+  rsvpPhone: "919807753143",
+  rsvpPhoneDisplay: "+91 98077 53143",
+  rsvpNote:
+    "Please let us know if you will be joining us — your reply opens directly on WhatsApp.",
+  footerMessage:
+    "for being part of our celebrations, from Haldi and Mehndi to the Shubh Vivah. Your love and blessings mean the world to us.",
+  musicUrl: "/assets/audio/sunehra.mp3",
+};
