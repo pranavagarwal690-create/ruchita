@@ -31,8 +31,8 @@ export const WEDDING_DATA: WeddingData = {
     "request the pleasure of your gracious presence on the auspicious occasion of the wedding ceremony of their beloved daughter",
   familyBlessings: [],
 
-  heroPhotoUrl: "/assets/templates/t1/save-the-date-bg.jpg",
-  venuePhotoUrl: "/assets/templates/t1/venue-lucknow-bg.jpg",
+  heroPhotoUrl: "/assets/templates/t1/save-the-date-bg.webp",
+  venuePhotoUrl: "/assets/templates/t1/venue-lucknow-bg.webp",
   showMemories: false,
   galleryPhotos: [],
   events: [
@@ -45,8 +45,9 @@ export const WEDDING_DATA: WeddingData = {
       address: "",
       description: "",
       mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/haldi.mp4",
+      mediaUrl: "/assets/templates/t1/haldi.mp4?v=2",
       mediaType: "video",
+      posterUrl: "/assets/templates/t1/haldi-poster.webp",
       motif: "haldi",
     },
     {
@@ -58,8 +59,9 @@ export const WEDDING_DATA: WeddingData = {
       address: "",
       description: "",
       mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/mehendi.mp4",
+      mediaUrl: "/assets/templates/t1/mehendi.mp4?v=2",
       mediaType: "video",
+      posterUrl: "/assets/templates/t1/mehendi-poster.webp",
       motif: "mehndi",
     },
     {
@@ -71,7 +73,7 @@ export const WEDDING_DATA: WeddingData = {
       address: "",
       description: "",
       mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/event-tel-poojan.jpg",
+      mediaUrl: "/assets/templates/t1/event-tel-poojan.webp",
       mediaType: "image",
       motif: "tel",
     },
@@ -84,7 +86,7 @@ export const WEDDING_DATA: WeddingData = {
       address: "",
       description: "",
       mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/event-matra-poojan.jpg",
+      mediaUrl: "/assets/templates/t1/event-matra-poojan.webp",
       mediaType: "image",
       motif: "matra",
     },
@@ -97,8 +99,9 @@ export const WEDDING_DATA: WeddingData = {
       address: "",
       description: "",
       mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/wedding.mp4",
+      mediaUrl: "/assets/templates/t1/wedding.mp4?v=2",
       mediaType: "video",
+      posterUrl: "/assets/templates/t1/wedding-poster.webp",
       motif: "vivah",
     },
     {
@@ -110,7 +113,7 @@ export const WEDDING_DATA: WeddingData = {
       address: "",
       description: "",
       mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/event-vidai.jpg",
+      mediaUrl: "/assets/templates/t1/event-vidai.webp",
       mediaType: "image",
       motif: "vidai",
     },
@@ -129,5 +132,5 @@ export const WEDDING_DATA: WeddingData = {
     "Please let us know if you will be joining us — your reply opens directly on WhatsApp.",
   footerMessage:
     "for being part of our celebrations, from Haldi and Mehndi to the Shubh Vivah. Your love and blessings mean the world to us.",
-  musicUrl: "/assets/audio/sunehra.mp3",
+  musicUrl: "/assets/audio/sunehra.mp3?v=2",
 };

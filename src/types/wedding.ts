@@ -11,6 +11,7 @@ export interface WeddingEvent {
   mapUrl: string;
   mediaUrl?: string;
   mediaType?: "image" | "video";
+  posterUrl?: string;
   motif?: "haldi" | "mehndi" | "tel" | "matra" | "vivah" | "vidai";
 }
 

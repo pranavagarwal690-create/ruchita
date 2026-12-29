@@ -28,3 +28,6 @@ Thumbs.db
 /scratch/
 /*.zip
 *.tsbuildinfo
+
+.vercel
+.env*

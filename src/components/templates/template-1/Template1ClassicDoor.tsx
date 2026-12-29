@@ -211,6 +211,61 @@ function RitualIllustration({ motif }: { motif?: WeddingEvent["motif"] }) {
   );
 }
 
+function LazyEventVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster?: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  const [activated, setActivated] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActivated(true);
+            if (el.getAttribute("src")) {
+              el.play().catch(() => {});
+            }
+          } else {
+            el.pause();
+          }
+        });
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (activated && ref.current) {
+      ref.current.play().catch(() => {});
+    }
+  }, [activated]);
+
+  return (
+    <video
+      ref={ref}
+      src={activated ? src : undefined}
+      poster={poster}
+      className={className}
+      autoPlay={activated}
+      loop
+      muted
+      playsInline
+      preload="none"
+    />
+  );
+}
+
 export function Template1ClassicDoor({ wedding, isPreview }: Props) {
   const [doorOpen, setDoorOpen] = useState(Boolean(isPreview));
   const [doorRemoved, setDoorRemoved] = useState(Boolean(isPreview));
@@ -242,7 +297,7 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
   const rsvpRef = useRef<HTMLElement | null>(null);
   const countdown = useCountdown(wedding.weddingDate);
   const { playing, play, toggle } = useBgMusic(
-    wedding.musicUrl || "/assets/audio/sunehra.mp3"
+    wedding.musicUrl || "/assets/audio/sunehra.mp3?v=2"
   );
 
   useEffect(() => {
@@ -420,9 +475,11 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
       {!doorRemoved && (
         <div className={`t1-door ${doorOpen ? "is-opening" : ""}`}>
           <img
-            src="/assets/templates/t1/invite-door.webp"
+            src="/assets/templates/t1/invite-door.webp?v=2"
             alt="Palace wedding entrance door"
             className="t1-door__img"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="t1-door__scrim" />
           <div className="t1-hearts t1-hearts--fixed">
@@ -492,12 +549,12 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
         >
           <video
             ref={introVideoRef}
-            src="/assets/templates/t1/intro-video.mp4"
-            poster="/assets/templates/t1/invite-door.webp"
+            src="/assets/templates/t1/intro-video.mp4?v=2"
+            poster="/assets/templates/t1/invite-door.webp?v=2"
             muted
             playsInline
             autoPlay
-            preload="auto"
+            preload="metadata"
             onLoadedData={() => introVideoRef.current?.play().catch(() => {})}
             onCanPlay={() => introVideoRef.current?.play().catch(() => {})}
             onPlaying={() => {
@@ -590,13 +647,17 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
       <main className={`t1-invite ${heroVisible ? "is-visible" : ""}`}>
         <div className="t1-invite__florals">
           <img
-            src="/assets/templates/t1/invite-floral-vine.png"
+            src="/assets/templates/t1/invite-floral-vine.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="t1-invite__vine t1-invite__vine--left"
           />
           <img
-            src="/assets/templates/t1/invite-floral-vine.png"
+            src="/assets/templates/t1/invite-floral-vine.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="t1-invite__vine t1-invite__vine--right"
           />
         </div>
@@ -683,8 +744,10 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
       {/* Section 2: Save the Date + Scratch Card */}
       <section className="t1-save-date">
         <img
-          src={wedding.heroPhotoUrl || "/assets/templates/t1/save-the-date-bg.jpg"}
+          src={wedding.heroPhotoUrl || "/assets/templates/t1/save-the-date-bg.webp"}
           alt="Royal wedding courtyard"
+          loading="lazy"
+          decoding="async"
           className="t1-save-date__bg"
         />
         <div className="t1-save-date__scrim" />
@@ -772,18 +835,17 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
                 >
                   <div className="t1-function__frame">
                     {isVideo ? (
-                      <video
-                        src={ev.mediaUrl}
+                      <LazyEventVideo
+                        src={ev.mediaUrl!}
+                        poster={ev.posterUrl}
                         className="t1-function__media"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
                       />
                     ) : isImage ? (
                       <img
                         src={ev.mediaUrl}
                         alt={ev.name}
+                        loading="lazy"
+                        decoding="async"
                         className="t1-function__media t1-function__media--animated"
                       />
                     ) : (
@@ -820,8 +882,10 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
       {/* Section 4: The Venue */}
       <section className="t1-venue">
         <img
-          src={wedding.venuePhotoUrl || wedding.heroPhotoUrl || "/assets/templates/t1/save-the-date-bg.jpg"}
+          src={wedding.venuePhotoUrl || wedding.heroPhotoUrl || "/assets/templates/t1/save-the-date-bg.webp"}
           alt={wedding.venueName}
+          loading="lazy"
+          decoding="async"
           className="t1-venue__bg"
         />
         <div className="t1-venue__scrim" />

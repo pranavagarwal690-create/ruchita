@@ -19,7 +19,7 @@
   --t1-shadow-2xl: 0 25px 50px -12px #00000040;
   --t1-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
   --t1-script: var(--font-great-vibes), "Great Vibes", cursive;
-  --t1-deva: var(--font-tiro-deva), "Tiro Devanagari Hindi", "Martel", serif;
+  --t1-deva: var(--font-tiro-deva), "Tiro Devanagari Hindi", serif;
 
   background-color: var(--t1-bg);
   color: var(--t1-fg);
