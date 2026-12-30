@@ -37,34 +37,6 @@ export const WEDDING_DATA: WeddingData = {
   galleryPhotos: [],
   events: [
     {
-      id: "ev-haldi",
-      name: "Haldi",
-      dateLabel: "Wednesday, 20th January 2027",
-      timeLabel: "12:00 Noon to 4:00 PM",
-      venue: "",
-      address: "",
-      description: "",
-      mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/haldi.mp4?v=2",
-      mediaType: "video",
-      posterUrl: "/assets/templates/t1/haldi-poster.webp",
-      motif: "haldi",
-    },
-    {
-      id: "ev-mehndi",
-      name: "Mehndi",
-      dateLabel: "Wednesday, 20th January 2027",
-      timeLabel: "6:00 PM to 10:00 PM",
-      venue: "",
-      address: "",
-      description: "",
-      mapUrl: VENUE_MAPS_URL,
-      mediaUrl: "/assets/templates/t1/mehendi.mp4?v=2",
-      mediaType: "video",
-      posterUrl: "/assets/templates/t1/mehendi-poster.webp",
-      motif: "mehndi",
-    },
-    {
       id: "ev-tel-poojan",
       name: "Tel Poojan",
       dateLabel: "Friday, 22nd January 2027",
@@ -131,6 +103,6 @@ export const WEDDING_DATA: WeddingData = {
   rsvpNote:
     "Please let us know if you will be joining us — your reply opens directly on WhatsApp.",
   footerMessage:
-    "for being part of our celebrations, from Haldi and Mehndi to the Shubh Vivah. Your love and blessings mean the world to us.",
+    "for being part of our wedding celebrations, from Tel Poojan to the Shubh Vivah and Vidai. Your love and blessings mean the world to us.",
   musicUrl: "/assets/audio/sunehra.mp3?v=2",
 };
