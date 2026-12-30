@@ -33,8 +33,14 @@ export const WEDDING_DATA: WeddingData = {
 
   heroPhotoUrl: "/assets/templates/t1/save-the-date-bg.webp",
   venuePhotoUrl: "/assets/templates/t1/venue-lucknow-bg.webp",
-  showMemories: false,
-  galleryPhotos: [],
+  showMemories: true,
+  galleryPhotos: [
+    { url: "/assets/templates/t1/gallery-1.webp", caption: "Hand in hand" },
+    { url: "/assets/templates/t1/gallery-2.webp", caption: "A shared smile" },
+    { url: "/assets/templates/t1/gallery-3.webp", caption: "Forever begins" },
+    { url: "/assets/templates/t1/gallery-4.webp", caption: "With love" },
+    { url: "/assets/templates/t1/gallery-5.webp", caption: "Together always" },
+  ],
   events: [
     {
       id: "ev-tel-poojan",

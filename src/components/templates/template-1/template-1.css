@@ -789,6 +789,64 @@
   margin: 0;
 }
 
+/* Memories Coverflow */
+.t1-memories {
+  padding: 5rem 0 2.5rem;
+  background: var(--t1-bg);
+  overflow: hidden;
+}
+
+.t1-memories__track {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1.5rem 22vw 2.5rem;
+  scrollbar-width: none;
+}
+
+.t1-memories__track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .t1-memories__track {
+    gap: 1.75rem;
+    padding: 1.5rem 34vw 2.5rem;
+  }
+}
+
+.t1-memories__item {
+  flex: 0 0 auto;
+  width: 56vw;
+  max-width: 21rem;
+  aspect-ratio: 3 / 4;
+  border-radius: calc(var(--t1-radius) + 8px);
+  overflow: hidden;
+  scroll-snap-align: center;
+  box-shadow: 0 25px 60px -18px rgba(0, 0, 0, 0.45),
+    0 0 0 1px color-mix(in oklab, var(--t1-gold) 50%, transparent);
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.t1-memories__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.t1-memories__hint {
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--t1-muted);
+}
+
 /* Functions Section */
 .t1-functions {
   position: relative;

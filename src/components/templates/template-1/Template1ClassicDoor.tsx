@@ -292,6 +292,7 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
 
   const introVideoRef = useRef<HTMLVideoElement | null>(null);
   const introDoneRef = useRef(false);
+  const memoriesRef = useRef<HTMLDivElement | null>(null);
   const functionsRef = useRef<HTMLDivElement | null>(null);
   const functionCardRefs = useRef<(HTMLElement | null)[]>([]);
   const rsvpRef = useRef<HTMLElement | null>(null);
@@ -468,6 +469,45 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
   };
 
   const heroVisible = Boolean(isPreview) || (doorRemoved && !introActive);
+  const showMemories = Boolean(wedding.showMemories && wedding.galleryPhotos.length > 0);
+
+  useEffect(() => {
+    if (!showMemories) return;
+    const track = memoriesRef.current;
+    if (!track) return;
+
+    const updateCoverflow = () => {
+      const items = Array.from(track.children) as HTMLElement[];
+      if (!items.length) return;
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      items.forEach((item) => {
+        const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+        const n = itemCenter - trackCenter;
+        const o = Math.min(1, Math.abs(n) / ((item.offsetWidth || 1) * 1.15));
+        const scale = 1 - 0.32 * o;
+        const rot = (n / (item.offsetWidth || 1)) * 6;
+        const opacity = 1 - 0.45 * o;
+        item.style.transform = `scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        item.style.opacity = opacity.toFixed(3);
+        item.style.zIndex = String(Math.round(100 - o * 50));
+      });
+    };
+
+    const centerIndex = Math.min(2, Math.max(0, Math.floor(wedding.galleryPhotos.length / 2)));
+    const target = track.children[centerIndex] as HTMLElement | undefined;
+    if (target) {
+      track.scrollLeft =
+        target.offsetLeft - track.clientWidth / 2 + target.offsetWidth / 2;
+    }
+    updateCoverflow();
+
+    track.addEventListener("scroll", updateCoverflow, { passive: true });
+    window.addEventListener("resize", updateCoverflow);
+    return () => {
+      track.removeEventListener("scroll", updateCoverflow);
+      window.removeEventListener("resize", updateCoverflow);
+    };
+  }, [showMemories, wedding.galleryPhotos.length]);
 
   return (
     <div className="t1-root">
@@ -795,7 +835,46 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
         </div>
       </section>
 
-      {/* Section 3: Golden Moments / Wedding Functions */}
+      {/* Section 3: Memories Carousel */}
+      {showMemories && (
+        <section className="t1-memories">
+          <div className="t1-section-head">
+            <p className="t1-eyebrow t1-eyebrow--wide">A glimpse of us</p>
+            <h2 className="t1-section-title">
+              Our memories before we create more memories
+            </h2>
+          </div>
+
+          <div ref={memoriesRef} className="t1-memories__track">
+            {wedding.galleryPhotos.map((photo, idx) => (
+              <div
+                key={`${photo.url}-${idx}`}
+                className="t1-memories__item"
+                onClick={(e) => {
+                  e.currentTarget.scrollIntoView({
+                    behavior: "smooth",
+                    inline: "center",
+                    block: "nearest",
+                  });
+                }}
+              >
+                <img
+                  src={photo.url}
+                  alt={photo.caption || `Memory ${idx + 1}`}
+                  width={560}
+                  height={840}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                />
+              </div>
+            ))}
+          </div>
+          <p className="t1-memories__hint">Swipe or tap to explore</p>
+        </section>
+      )}
+
+      {/* Section 4: Golden Moments / Wedding Functions */}
       <section className="t1-functions">
         <div className="t1-section-head">
           {wedding.eventsShloka && (
