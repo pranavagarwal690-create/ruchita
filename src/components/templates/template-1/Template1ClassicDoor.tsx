@@ -387,10 +387,33 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
     return () => obs.disconnect();
   }, []);
 
-  const dateObj = useMemo(() => new Date(wedding.weddingDate), [wedding.weddingDate]);
+  const istParts = useMemo(() => {
+    const d = new Date(wedding.weddingDate);
+    if (Number.isNaN(d.getTime())) return null;
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+    const parts = fmt.formatToParts(d);
+    const get = (t: string) => parts.find((p) => p.type === t)?.value || "";
+    const monthName = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      month: "long",
+    }).format(d);
+    return {
+      dayNum: Number(get("day")),
+      dd: get("day"),
+      mm: get("month"),
+      year: get("year"),
+      monthName,
+    };
+  }, [wedding.weddingDate]);
+
   const dayMonthLabel = useMemo(() => {
-    if (Number.isNaN(dateObj.getTime())) return wedding.weddingDateDisplay;
-    const day = dateObj.getDate();
+    if (!istParts) return wedding.weddingDateDisplay;
+    const day = istParts.dayNum;
     const suffix =
       day % 10 === 1 && day !== 11
         ? "st"
@@ -399,21 +422,15 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
         : day % 10 === 3 && day !== 13
         ? "rd"
         : "th";
-    const month = dateObj.toLocaleString("en-US", { month: "long" });
-    return `${day}${suffix} ${month}`;
-  }, [dateObj, wedding.weddingDateDisplay]);
+    return `${day}${suffix} ${istParts.monthName}`;
+  }, [istParts, wedding.weddingDateDisplay]);
 
-  const yearLabel = Number.isNaN(dateObj.getTime())
-    ? "2027"
-    : String(dateObj.getFullYear());
+  const yearLabel = istParts ? istParts.year : "2027";
 
   const postmarkDate = useMemo(() => {
-    if (Number.isNaN(dateObj.getTime())) return "25 · 01 · 27";
-    const dd = String(dateObj.getDate()).padStart(2, "0");
-    const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
-    const yy = String(dateObj.getFullYear()).slice(-2);
-    return `${dd} · ${mm} · ${yy}`;
-  }, [dateObj]);
+    if (!istParts) return "25 · 01 · 27";
+    return `${istParts.dd} · ${istParts.mm} · ${istParts.year.slice(-2)}`;
+  }, [istParts]);
 
   const directWhatsAppUrl = useMemo(() => {
     const digits = wedding.rsvpPhone.replace(/\D/g, "");
