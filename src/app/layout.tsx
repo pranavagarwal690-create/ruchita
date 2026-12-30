@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ruchika & Gaurav — Wedding Invitation",
     description:
-      "Join us from 20th to 26th January 2027 at Imagine Resort, Lucknow.",
+      "Join us from 22nd to 26th January 2027 at Imagine Resort, Lucknow.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Ruchika & Gaurav — Wedding Invitation",
     description:
-      "Join us from 20th to 26th January 2027 at Imagine Resort, Lucknow.",
+      "Join us from 22nd to 26th January 2027 at Imagine Resort, Lucknow.",
   },
 };
 
