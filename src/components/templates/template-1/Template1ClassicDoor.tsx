@@ -284,7 +284,7 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
   const [guestName, setGuestName] = useState("");
   const [phone, setPhone] = useState("");
   const [attending, setAttending] = useState(true);
-  const [guestCount, setGuestCount] = useState(1);
+  const [guestCountInput, setGuestCountInput] = useState("1");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [rsvpResult, setRsvpResult] = useState<"idle" | "yes" | "no">("idle");
@@ -465,6 +465,10 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
   const handleRsvpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!guestName.trim() || !phone.trim()) return;
+    const parsedGuestCount = Math.max(
+      1,
+      Math.min(20, parseInt(guestCountInput, 10) || 1)
+    );
     setSubmitting(true);
     try {
       const { whatsappUrl } = await submitWeddingRsvp({
@@ -474,7 +478,7 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
         guestName,
         phone,
         attending,
-        guestCount,
+        guestCount: parsedGuestCount,
         message,
       });
       setWhatsappLink(whatsappUrl);
@@ -948,7 +952,15 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
                       <RitualIllustration motif={ev.motif} />
                     )}
 
-                    <div className="t1-function__caption">
+                    <div
+                      className={`t1-function__caption${
+                        ev.motif === "tel"
+                          ? " t1-function__caption--tel"
+                          : ev.motif === "matra"
+                          ? " t1-function__caption--matra"
+                          : ""
+                      }`}
+                    >
                       <h3 className="t1-function__name">{ev.name}</h3>
                       {ev.dateLabel && (
                         <p className="t1-function__meta t1-function__date">{ev.dateLabel}</p>
@@ -1098,13 +1110,49 @@ export function Template1ClassicDoor({ wedding, isPreview }: Props) {
                   {attending && (
                     <div className="t1-field">
                       <label>Number of Guests</label>
-                      <input
-                        type="number"
-                        min={1}
-                        max={20}
-                        value={guestCount}
-                        onChange={(e) => setGuestCount(Number(e.target.value) || 1)}
-                      />
+                      <div className="t1-stepper">
+                        <button
+                          type="button"
+                          className="t1-stepper__btn"
+                          aria-label="Decrease guests"
+                          onClick={() =>
+                            setGuestCountInput((prev) =>
+                              String(Math.max(1, (parseInt(prev, 10) || 1) - 1))
+                            )
+                          }
+                        >
+                          −
+                        </button>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          pattern="[0-9]*"
+                          placeholder="1"
+                          value={guestCountInput}
+                          onChange={(e) => {
+                            const digits = e.target.value.replace(/\D/g, "").slice(0, 2);
+                            setGuestCountInput(digits);
+                          }}
+                          onBlur={() => {
+                            const n = parseInt(guestCountInput, 10);
+                            setGuestCountInput(
+                              String(Number.isNaN(n) ? 1 : Math.max(1, Math.min(20, n)))
+                            );
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="t1-stepper__btn"
+                          aria-label="Increase guests"
+                          onClick={() =>
+                            setGuestCountInput((prev) =>
+                              String(Math.min(20, (parseInt(prev, 10) || 0) + 1))
+                            )
+                          }
+                        >
+                          +
+                        </button>
+                      </div>
                     </div>
                   )}
                   <div className="t1-field">
