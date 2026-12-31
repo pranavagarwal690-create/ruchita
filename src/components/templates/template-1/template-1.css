@@ -1034,32 +1034,27 @@
 
 .t1-function__caption--tel,
 .t1-function__caption--matra {
-  padding: 2.25rem 1.75rem;
-  background: radial-gradient(
-    ellipse 72% 58% at 50% 50%,
-    rgba(24, 9, 13, 0.56) 0%,
-    rgba(24, 9, 13, 0.28) 58%,
-    transparent 100%
-  );
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+  padding: 1.5rem 1.75rem;
+  background: none;
+  text-shadow: 0 2px 10px rgba(24, 9, 13, 0.78), 0 4px 26px rgba(24, 9, 13, 0.48);
 }
 
 .t1-function__caption--tel {
-  top: 30%;
+  top: 26%;
 }
 
 .t1-function__caption--matra {
-  top: 35%;
+  top: 34%;
 }
 
 @media (min-width: 768px) {
   .t1-function__caption--tel {
-    top: 28%;
-    padding: 2.25rem 1.75rem;
+    top: 25%;
+    padding: 1.5rem 1.75rem;
   }
   .t1-function__caption--matra {
-    top: 34%;
-    padding: 2.25rem 1.75rem;
+    top: 33%;
+    padding: 1.5rem 1.75rem;
   }
 }
 
