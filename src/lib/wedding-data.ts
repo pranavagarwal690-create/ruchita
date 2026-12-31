@@ -35,11 +35,11 @@ export const WEDDING_DATA: WeddingData = {
   venuePhotoUrl: "/assets/templates/t1/venue-lucknow-bg.webp",
   showMemories: true,
   galleryPhotos: [
-    { url: "/assets/templates/t1/gallery-1.webp", caption: "Hand in hand" },
-    { url: "/assets/templates/t1/gallery-2.webp", caption: "A shared smile" },
-    { url: "/assets/templates/t1/gallery-3.webp", caption: "Forever begins" },
-    { url: "/assets/templates/t1/gallery-4.webp", caption: "With love" },
-    { url: "/assets/templates/t1/gallery-5.webp", caption: "Together always" },
+    { url: "/assets/templates/t1/mem-1.webp", caption: "Gaurav" },
+    { url: "/assets/templates/t1/mem-2.webp", caption: "The ring" },
+    { url: "/assets/templates/t1/mem-3.webp", caption: "Forever begins" },
+    { url: "/assets/templates/t1/mem-4.webp", caption: "Hand in hand" },
+    { url: "/assets/templates/t1/mem-5.webp", caption: "Ruchika" },
   ],
   events: [
     {
